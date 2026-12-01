@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloura — Women's Fashion Boutique</title>
+  <style>
+    :root {
+      --bg: #fbf8f5;
+      --surface: #ffffff;
+      --surface-soft: #f5ece6;
+      --ink: #231f20;
+      --muted: #6e625d;
+      --accent: #8b543b;
+      --accent-dark: #6b3d28;
+      --border: #eadfd8;
+      --badge-bg: #f9e6df;
+      --ok-bg: #e8f5ee;
+      --ok-text: #1f6b43;
+      --low-bg: #fff4e5;
+      --low-text: #9a5b00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top right, #f5e9e2 0%, var(--bg) 45%);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 4px;
+      font-size: 1.35rem;
+      color: var(--accent-dark);
+    }
+
+    .tagline {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .gateway-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .gateway-pill code {
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #f3e4dc 0%, #fffaf7 65%, #f9efe9 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 28px rgba(107, 61, 40, 0.05);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.96rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 18px rgba(35, 31, 32, 0.04);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px rgba(107, 61, 40, 0.1);
+    }
+
+    .card-photo {
+      position: relative;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #f7ebe4 0%, #ead5c9 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-photo.blouse {
+      background: linear-gradient(145deg, #faece8 0%, #edd2c9 100%);
+    }
+
+    .card-photo.trousers {
+      background: linear-gradient(145deg, #f0e8e3 0%, #d9ccc2 100%);
+    }
+
+    .card-photo svg {
+      width: 128px;
+      height: 128px;
+      filter: drop-shadow(0 8px 12px rgba(84, 48, 32, 0.14));
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .card-photo svg {
+      transform: scale(1.06);
+    }
+
+    .cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card-body h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+
+    .stock-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .stock-pill.low {
+      background: var(--low-bg);
+      color: var(--low-text);
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 22px rgba(35, 31, 32, 0.04);
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .box h3 {
+      font-size: 1.15rem;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 180px;
+    }
+
+    .field.qty-field {
+      flex: 0 0 95px;
+    }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    select,
+    input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d8c9c0;
+      background: #fffdfb;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    select:focus,
+    input:focus {
+      outline: 2px solid rgba(139, 84, 59, 0.25);
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .ghost-btn {
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .ghost-btn:hover {
+      background: #eadad0;
+      color: var(--accent-dark);
+    }
+
+    .empty-order {
+      background: #faf6f3;
+      border: 1px dashed #decbc0;
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .receipt-card {
+      background: linear-gradient(135deg, #fffdfb 0%, #faf2ed 100%);
+      border: 1px solid #e3d0c5;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .receipt-id {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .status-badge {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .status-badge.error {
+      background: #fdecec;
+      color: #a62626;
+    }
+
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .receipt-item span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .receipt-item strong {
+      font-size: 0.95rem;
+    }
+
+    .receipt-total strong {
+      color: var(--accent-dark);
+      font-size: 1.05rem;
+    }
+
+    .history-wrap {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .history-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-list li {
+      background: #faf6f4;
+      border: 1px solid #eee1da;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    pre {
+      background: #231e1d;
+      color: #f8eee9;
+      padding: 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      margin-top: 14px;
+      display: none;
+    }
+
+    pre.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-wrap">
+      <div class="brand">VELOURA</div>
+      <span class="tagline">Modern Women's Wardrobe</span>
+    </div>
+    <div class="gateway-pill">Gateway: <code>http://localhost:8000</code></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">Distributed Microservices PoC</div>
+      <h1>Koleksi Pilihan untuk Tampilan Anggun Setiap Hari</h1>
+      <p>Jelajahi katalog fashion wanita Veloura dan uji alur pemesanan terdistribusi yang menghubungkan Order Service dengan User Service serta Catalog Service.</p>
+    </section>
+
+    <h2 class="section-title">
+      Katalog Produk <span class="section-sub">(Catalog Service · Port 3002)</span>
+    </h2>
+    <div id="catalog" class="grid">Memuat produk...</div>
+
+    <div class="box">
+      <div class="box-header">
+        <h3>Buat Pesanan <span class="section-sub">(Order Service → User &amp; Catalog Service)</span></h3>
+        <button id="toggleJsonBtn" class="ghost-btn" type="button">Lihat JSON</button>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="userSelect">Pelanggan</label>
+          <select id="userSelect"></select>
+        </div>
+        <div class="field">
+          <label for="productSelect">Produk</label>
+          <select id="productSelect"></select>
+        </div>
+        <div class="field qty-field">
+          <label for="qtyInput">Jumlah</label>
+          <input id="qtyInput" type="number" min="1" value="1" />
+        </div>
+        <button id="orderBtn" type="button">Pesan Sekarang</button>
+      </div>
+
+      <div id="orderResult" class="empty-order">Belum ada pesanan dibuat.</div>
+
+      <div id="historySection" class="history-wrap" style="display: none;">
+        <div class="history-title">Riwayat Pesanan Sesi Ini</div>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+
+      <pre id="rawJson"></pre>
+    </div>
+  </main>
+
+  <script>
+    const API = 'http://localhost:8000/api';
+    const orderHistory = [];
+
+    const formatIDR = (num) =>
+      new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      }).format(num);
+
+    function getProductArtwork(category = '') {
+      const key = category.toLowerCase();
+
+      if (key.includes('heel')) {
+        return {
+          cls: 'heels',
+          svg: `
+            <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Heels">
+              <ellipse cx="70" cy="116" rx="44" ry="8" fill="#8b543b" fill-opacity="0.18"/>
+              <path d="M26 98C26 98 46 95 62 84C75 75 84 62 92 54L99 58C95 72 95 88 98 106L91 106L87 82C74 92 52 102 26 102V98Z" fill="#7c442c"/>
+              <path d="M26 98C42 97 58 88 73 73L92 54L96 62C83 78 60 95 26 99V98Z" fill="#b46b4b"/>
+              <path d="M63 72C68 75 73 79 77 84" stroke="#f7e3d8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          `
+        };
+      }
+
+      if (key.includes('blouse')) {
+        return {
+          cls: 'blouse',
+          svg: `
+            <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Blouse">
+              <ellipse cx="70" cy="118" rx="38" ry="7" fill="#8b543b" fill-opacity="0.16"/>
+              <path d="M54 30H86L114 58L100 72L88 58V108H52V58L40 72L26 58L54 30Z" fill="#c77a5a"/>
+              <path d="M58 30C61 39 79 39 82 30" stroke="#fff7f3" stroke-width="3" stroke-linecap="round"/>
+              <path d="M70 38V108" stroke="#9e573b" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M64 43L70 48L76 43" stroke="#fff7f3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          `
+        };
+      }
+
+      return {
+        cls: 'trousers',
+        svg: `
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Trousers">
+            <ellipse cx="70" cy="119" rx="38" ry="7" fill="#6b3d28" fill-opacity="0.16"/>
+            <path d="M44 26H96L104 112H76L70 58L64 112H36L44 26Z" fill="#6e4736"/>
+            <rect x="43" y="25" width="54" height="10" rx="3" fill="#8b543b"/>
+            <line x1="70" y1="35" x2="70" y2="58" stroke="#d8c3b8" stroke-width="2"/>
+            <line x1="53" y1="38" x2="50" y2="108" stroke="#8b604d" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <line x1="87" y1="38" x2="90" y2="108" stroke="#8b604d" stroke-width="1.5" stroke-dasharray="4 4"/>
+          </svg>
+        `
+      };
+    }
+
+    function renderOrderReceipt(data, isError = false) {
+      const boxEl = document.getElementById('orderResult');
+      const rawEl = document.getElementById('rawJson');
+      rawEl.textContent = JSON.stringify(data, null, 2);
+
+      if (isError || !data.user || !data.product) {
+        boxEl.className = 'receipt-card';
+        boxEl.innerHTML = `
+          <div class="receipt-top">
+            <span class="receipt-id">Gagal Memproses Pesanan</span>
+            <span class="status-badge error">ERROR</span>
+          </div>
+          <p style="font-size:0.9rem; color:#6e625d;">${data.message || 'Terjadi kesalahan saat menghubungi layanan.'}</p>
+        `;
+        return;
+      }
+
+      boxEl.className = 'receipt-card';
+      boxEl.innerHTML = `
+        <div class="receipt-top">
+          <span class="receipt-id">Pesanan #${data.id} Berhasil Dibuat</span>
+          <span class="status-badge">${data.status || 'CREATED'}</span>
+        </div>
+        <div class="receipt-grid">
+          <div class="receipt-item">
+            <span>Pelanggan</span>
+            <strong>${data.user.name} (${data.user.tier})</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Produk</span>
+            <strong>${data.product.name}</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Jumlah</span>
+            <strong>${data.qty} item</strong>
+          </div>
+          <div class="receipt-item receipt-total">
+            <span>Total Pembayaran</span>
+            <strong>${formatIDR(data.total)}</strong>
+          </div>
+        </div>
+      `;
+
+      orderHistory.unshift(data);
+      const historySection = document.getElementById('historySection');
+      const historyList = document.getElementById('historyList');
+      historySection.style.display = 'block';
+      historyList.innerHTML = orderHistory
+        .map(
+          (item) => `
+            <li>
+              <span><strong>#${item.id}</strong> · ${item.user.name} membeli <strong>${item.product.name}</strong> (x${item.qty})</span>
+              <strong>${formatIDR(item.total)}</strong>
+            </li>
+          `
+        )
+        .join('');
+    }
+
+    async function loadData() {
+      const [usersRes, productsRes] = await Promise.all([
+        fetch(`${API}/users`),
+        fetch(`${API}/products`)
+      ]);
+      const users = await usersRes.json();
+      const products = await productsRes.json();
+
+      document.getElementById('userSelect').innerHTML = users
+        .map((u) => `<option value="${u.id}">${u.name} (${u.tier})</option>`)
+        .join('');
+
+      document.getElementById('productSelect').innerHTML = products
+        .map((p) => `<option value="${p.id}">${p.name} — Stok: ${p.stock}</option>`)
+        .join('');
+
+      document.getElementById('catalog').innerHTML = products
+        .map((p) => {
+          const art = getProductArtwork(p.category);
+          const lowStock = p.stock <= 5;
+          return `
+            <article class="card">
+              <div class="card-photo ${art.cls}">
+                <span class="cat-badge">${p.category}</span>
+                ${art.svg}
+              </div>
+              <div class="card-body">
+                <h3>${p.name}</h3>
+                <div class="price">${formatIDR(p.price)}</div>
+                <span class="stock-pill ${lowStock ? 'low' : ''}">Stok tersisa: ${p.stock}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    document.getElementById('toggleJsonBtn').addEventListener('click', () => {
+      const rawEl = document.getElementById('rawJson');
+      const isShown = rawEl.classList.toggle('show');
+      document.getElementById('toggleJsonBtn').textContent = isShown ? 'Sembunyikan JSON' : 'Lihat JSON';
+    });
+
+    document.getElementById('orderBtn').addEventListener('click', async () => {
+      const payload = {
+        userId: Number(document.getElementById('userSelect').value),
+        productId: Number(document.getElementById('productSelect').value),
+        qty: Number(document.getElementById('qtyInput').value)
+      };
+
+      const res = await fetch(`${API}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      renderOrderReceipt(data, !res.ok);
+      loadData();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
